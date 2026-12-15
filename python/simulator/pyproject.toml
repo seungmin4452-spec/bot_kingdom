@@ -1,0 +1,16 @@
+[project]
+name = "simulator"
+version = "0.1.0"
+description = "가짜 결제 서비스: 정상 로그 생성 + 장애 주입"
+requires-python = ">=3.14"
+dependencies = ["kingdom-common"]
+
+[project.scripts]
+simulator = "simulator.main:main"
+
+[tool.uv.sources]
+kingdom-common = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

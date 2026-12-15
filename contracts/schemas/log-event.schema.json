@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "log-event.schema.json",
+  "title": "LogEvent",
+  "description": "시뮬레이터가 발행하는 서비스 로그 (app.logs)",
+  "type": "object",
+  "properties": {
+    "timestamp": { "type": "string", "format": "date-time" },
+    "service": { "type": "string" },
+    "level": { "type": "string", "enum": ["DEBUG", "INFO", "WARN", "ERROR"] },
+    "message": { "type": "string" },
+    "trace_id": { "type": ["string", "null"] },
+    "attributes": { "type": "object", "description": "pg_provider, latency_ms, error_code 등" }
+  },
+  "required": ["timestamp", "service", "level", "message"]
+}

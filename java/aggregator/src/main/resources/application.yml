@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: aggregator
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    streams:
+      application-id: kingdom-aggregator
+
+kingdom:
+  alert:
+    error-rate-threshold: 0.05   # 1분 윈도우 에러율이 5%를 넘으면 알림
+    window: 1m

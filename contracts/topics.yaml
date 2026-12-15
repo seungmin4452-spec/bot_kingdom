@@ -1,0 +1,48 @@
+# 모든 토픽의 단일 출처. 토픽을 추가·변경할 때는 이 파일만 고치고
+# `uv run kingdom-create-topics`(python 폴더에서)로 반영해요.
+# Java(TopicNames)와 Python(topics.py)의 상수는 테스트로 이 파일과 일치하는지 검사해요.
+defaults:
+  partitions: 3
+  replication_factor: 1
+
+topics:
+  - name: app.logs
+    key: service
+    description: 시뮬레이터(가짜 결제 서비스)의 원본 로그
+
+  - name: kingdom.alerts
+    key: service
+    description: 집계기가 감지한 이상 징후
+
+  - name: kingdom.requests
+    key: request_id
+    description: 사람이 직접 넣는 조사 요청
+
+  - name: kingdom.tasks.log
+    key: request_id
+    description: 왕 봇이 로그 봇에게 맡기는 작업
+
+  - name: kingdom.tasks.data
+    key: request_id
+    description: 왕 봇이 데이터 봇에게 맡기는 작업
+
+  - name: kingdom.results
+    key: request_id
+    description: 봇들이 돌려주는 작업 결과
+
+  - name: kingdom.responses
+    key: request_id
+    description: 왕 봇의 최종 보고서
+
+  - name: kingdom.agents.registry
+    key: agent
+    partitions: 1
+    description: 봇 자기소개(능력, 생존 시각). 봇별 최신 값만 유지
+    config:
+      cleanup.policy: compact
+
+  - name: kingdom.dlq
+    key: request_id
+    description: 재시도해도 실패한 메시지
+    config:
+      retention.ms: "1209600000"   # 14일

@@ -1,0 +1,18 @@
+[project]
+name = "kingdom-common"
+version = "0.1.0"
+description = "봇 왕국 Python 봇들의 공통 라이브러리"
+requires-python = ">=3.14"
+dependencies = [
+    "confluent-kafka>=2.16",
+    "pydantic>=2.14",
+    "pyyaml>=6.0",
+    "anthropic>=2.21",
+]
+
+[project.scripts]
+kingdom-create-topics = "kingdom_common.admin:create_topics_main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

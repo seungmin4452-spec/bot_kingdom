@@ -1,0 +1,10 @@
+{
+  "agent": "log-bot",
+  "version": "0.1.0",
+  "input_topic": "kingdom.tasks.log",
+  "status": "online",
+  "capabilities": [
+    { "name": "summarize_errors", "description": "서비스와 시간 범위를 받아 에러 로그를 요약하고 원인을 추정한다" }
+  ],
+  "last_seen": "2026-12-15T10:00:00Z"
+}

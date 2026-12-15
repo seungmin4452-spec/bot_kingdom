@@ -1,0 +1,19 @@
+[project]
+name = "data-bot"
+version = "0.1.0"
+description = "자연어 질문을 SQL로 바꿔 지표를 조회하는 봇"
+requires-python = ">=3.14"
+dependencies = [
+    "kingdom-common",
+    "psycopg[binary]>=3.3",
+]
+
+[project.scripts]
+data-bot = "data_bot.main:main"
+
+[tool.uv.sources]
+kingdom-common = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

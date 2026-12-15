@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: king-bot
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:kingdom}
+    username: ${POSTGRES_USER:kingdom}
+    password: ${POSTGRES_PASSWORD:kingdom_dev_pw}
+
+  flyway:
+    schemas: king            # 왕 봇 테이블은 king 스키마에 (metrics 스키마는 건드리지 않아요)
+    default-schema: king
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate     # 스키마는 Flyway만 바꿔요
+    properties:
+      hibernate.default_schema: king
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: king-bot
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-registration.schema.json",
+  "title": "AgentRegistration",
+  "description": "봇 자기소개 (kingdom.agents.registry, compacted). 키는 agent 이름",
+  "type": "object",
+  "properties": {
+    "agent": { "type": "string" },
+    "version": { "type": "string" },
+    "input_topic": { "type": "string" },
+    "status": { "type": "string", "enum": ["online", "offline"] },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string", "description": "왕 봇의 LLM이 읽고 작업 배분에 사용" }
+        },
+        "required": ["name", "description"]
+      }
+    },
+    "last_seen": { "type": "string", "format": "date-time" }
+  },
+  "required": ["agent", "input_topic", "status", "capabilities", "last_seen"]
+}

@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-15T09:48:12.345Z",
+  "service": "payment-api",
+  "level": "ERROR",
+  "message": "PG request timed out after 3000ms",
+  "trace_id": "a1b2c3d4e5f6",
+  "attributes": { "pg_provider": "acme-pay", "latency_ms": 3000, "error_code": "PG_TIMEOUT" }
+}

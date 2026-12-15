@@ -1,0 +1,16 @@
+[project]
+name = "log-bot"
+version = "0.1.0"
+description = "에러 로그를 요약하고 원인을 추정하는 봇"
+requires-python = ">=3.14"
+dependencies = ["kingdom-common"]
+
+[project.scripts]
+log-bot = "log_bot.main:main"
+
+[tool.uv.sources]
+kingdom-common = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

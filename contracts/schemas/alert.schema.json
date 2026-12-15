@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alert.schema.json",
+  "title": "Alert",
+  "description": "집계기 → 왕 봇. 이상 징후 알림 (kingdom.alerts)",
+  "type": "object",
+  "properties": {
+    "alert_id": { "type": "string", "format": "uuid" },
+    "service": { "type": "string" },
+    "metric": { "type": "string", "examples": ["error_rate"] },
+    "value": { "type": "number" },
+    "threshold": { "type": "number" },
+    "window_start": { "type": "string", "format": "date-time" },
+    "window_end": { "type": "string", "format": "date-time" },
+    "severity": { "type": "string", "enum": ["warning", "critical"] }
+  },
+  "required": ["alert_id", "service", "metric", "value", "threshold", "window_start", "window_end", "severity"]
+}
