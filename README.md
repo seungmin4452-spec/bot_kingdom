@@ -42,14 +42,14 @@ cd ..\java
 - 왕 봇: http://localhost:8080 (Phase 4부터)
 
 ## 규칙
-1. 메시지 형식은 `contracts/schemas` 에서만 고치고 `scripts/gen-contracts.ps1` 로 코드를 다시 생성해요.
+1. 메시지 형식은 `contracts/schemas` 에서만 고치고 `scripts/gen-contracts.ps1` 로 코드를 다시 생성해요. 자세한 규칙은 [contracts/README.md](contracts/README.md)
 2. 토픽 이름은 `contracts/topics.yaml` 에만 있어요. 코드의 상수는 테스트로 일치 여부를 검사해요.
 3. 비밀값은 `.env` 에만 둬요.
 4. 프롬프트는 코드 밖 `.md` 파일로 둬요.
 
 ## 로드맵
-- [ ] Phase 1. 인프라
-- [ ] Phase 2. 메시지 계약
+- [x] Phase 1. 인프라
+- [x] Phase 2. 메시지 계약
 - [ ] Phase 3. 에코 로그 봇 + 공통 베이스
 - [ ] Phase 4. 왕 봇 뼈대 (고정 계획)
 - [ ] Phase 5. LLM 붙이기

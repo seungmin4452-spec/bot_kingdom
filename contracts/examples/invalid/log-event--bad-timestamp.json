@@ -1,0 +1,6 @@
+{
+  "timestamp": "어제 저녁",
+  "service": "payment-api",
+  "level": "ERROR",
+  "message": "timestamp 가 date-time 형식이 아니에요"
+}

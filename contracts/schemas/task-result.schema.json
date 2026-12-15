@@ -1,22 +1,49 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "task-result.schema.json",
+  "$id": "https://bot-kingdom.local/schemas/task-result.schema.json",
   "title": "TaskResultPayload",
   "description": "type=task.result 또는 task.failed 일 때의 payload. 각 봇 → 왕 봇",
   "type": "object",
   "properties": {
-    "status": { "type": "string", "enum": ["success", "failed"] },
-    "summary": { "type": "string", "description": "사람이 읽을 수 있는 결과 요약" },
-    "data": { "type": "object", "description": "구조화된 결과 (쿼리 결과, 에러 패턴 등)" },
-    "error": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failed"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "description": "사람이 읽을 수 있는 결과 요약"
+    },
+    "data": {
+      "type": "object",
+      "description": "구조화된 결과 (쿼리 결과, 에러 패턴 등)",
+      "existingJavaType": "java.util.Map<String, Object>"
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "usage": {
       "type": "object",
       "properties": {
-        "input_tokens": { "type": "integer" },
-        "output_tokens": { "type": "integer" },
-        "latency_ms": { "type": "integer" }
+        "input_tokens": {
+          "type": "integer"
+        },
+        "output_tokens": {
+          "type": "integer"
+        },
+        "latency_ms": {
+          "type": "integer"
+        }
       }
     }
   },
-  "required": ["status", "summary"]
+  "required": [
+    "status",
+    "summary"
+  ]
 }

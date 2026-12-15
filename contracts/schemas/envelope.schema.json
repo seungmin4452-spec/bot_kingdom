@@ -1,22 +1,120 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "envelope.schema.json",
+  "$id": "https://bot-kingdom.local/schemas/envelope.schema.json",
   "title": "Envelope",
   "description": "왕 봇과 봇들이 주고받는 모든 작업 메시지의 공통 봉투",
   "type": "object",
   "properties": {
-    "message_id": { "type": "string", "format": "uuid", "description": "메시지 고유 ID. 중복 처리 방지에 사용" },
-    "request_id": { "type": "string", "description": "전체 조사 요청 ID. Kafka 메시지 키로도 사용" },
-    "task_id": { "type": ["string", "null"], "description": "개별 작업 ID" },
+    "message_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "메시지 고유 ID. 중복 처리 방지에 사용"
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "봉투 형식 버전. 하위 호환이 깨지는 변경일 때만 올려요"
+    },
+    "request_id": {
+      "type": "string",
+      "description": "전체 조사 요청 ID. Kafka 메시지 키로도 사용"
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "개별 작업 ID"
+    },
     "type": {
       "type": "string",
-      "enum": ["request.created", "task.assigned", "task.result", "task.failed", "response.completed"]
+      "enum": [
+        "request.created",
+        "task.assigned",
+        "task.result",
+        "task.failed",
+        "response.completed"
+      ]
     },
-    "agent": { "type": ["string", "null"], "description": "작업을 맡은/수행한 봇 이름" },
-    "attempt": { "type": "integer", "minimum": 1, "default": 1 },
-    "deadline": { "type": ["string", "null"], "format": "date-time" },
-    "created_at": { "type": "string", "format": "date-time" },
-    "payload": { "type": "object" }
+    "agent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "작업을 맡은/수행한 봇 이름"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "deadline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "existingJavaType": "java.util.Map<String, Object>"
+    }
   },
-  "required": ["message_id", "request_id", "type", "attempt", "created_at", "payload"]
+  "required": [
+    "message_id",
+    "request_id",
+    "type",
+    "schema_version",
+    "attempt",
+    "created_at",
+    "payload"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "task.assigned"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "task-assigned.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "task.result",
+              "task.failed"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "task-result.schema.json"
+          }
+        }
+      }
+    }
+  ]
 }

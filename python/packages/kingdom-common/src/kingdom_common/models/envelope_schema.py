@@ -18,6 +18,9 @@ class Type(StrEnum):
 
 class Envelope(BaseModel):
     message_id: UUID = Field(..., description='메시지 고유 ID. 중복 처리 방지에 사용')
+    schema_version: conint(ge=1) = Field(
+        ..., description='봉투 형식 버전. 하위 호환이 깨지는 변경일 때만 올려요'
+    )
     request_id: str = Field(
         ..., description='전체 조사 요청 ID. Kafka 메시지 키로도 사용'
     )

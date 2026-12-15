@@ -23,5 +23,14 @@ finally {
     Pop-Location
 }
 
-# TODO(Phase 2): Java 클래스 생성 (jsonschema2pojo 등) → java/contracts-java
+Write-Host "Java 클래스 생성 → java/contracts-java/build/generated-sources/js2p (Gradle 빌드 때도 자동으로 만들어져요)"
+Push-Location (Join-Path $root "java")
+try {
+    .\gradlew.bat :contracts-java:generateJsonSchema2Pojo -q
+    if ($LASTEXITCODE -ne 0) { throw "Java 코드 생성 실패 (JAVA_HOME 이 JDK 25 인지 확인하세요)" }
+}
+finally {
+    Pop-Location
+}
+
 Write-Host "완료"

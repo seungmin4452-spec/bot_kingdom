@@ -1,12 +1,21 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "task-assigned.schema.json",
+  "$id": "https://bot-kingdom.local/schemas/task-assigned.schema.json",
   "title": "TaskAssignedPayload",
   "description": "type=task.assigned 일 때의 payload. 왕 봇 → 각 봇",
   "type": "object",
   "properties": {
-    "instruction": { "type": "string", "description": "봇이 수행할 일 (자연어)" },
-    "context": { "type": "object", "description": "참고 정보 (서비스명, 시간 범위 등)" }
+    "instruction": {
+      "type": "string",
+      "description": "봇이 수행할 일 (자연어)"
+    },
+    "context": {
+      "type": "object",
+      "description": "참고 정보 (서비스명, 시간 범위 등)",
+      "existingJavaType": "java.util.Map<String, Object>"
+    }
   },
-  "required": ["instruction"]
+  "required": [
+    "instruction"
+  ]
 }

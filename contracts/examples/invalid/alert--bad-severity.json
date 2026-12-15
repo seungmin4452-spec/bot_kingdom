@@ -1,0 +1,10 @@
+{
+  "alert_id": "0b6e2c4a-9d1f-4e3b-a7c5-2f8d6e4b1a9c",
+  "service": "payment-api",
+  "metric": "error_rate",
+  "value": 0.31,
+  "threshold": 0.05,
+  "window_start": "2026-12-15T09:48:00Z",
+  "window_end": "2026-12-15T09:49:00Z",
+  "severity": "apocalyptic"
+}
